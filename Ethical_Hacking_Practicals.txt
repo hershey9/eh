@@ -1,0 +1,198 @@
+
+# Ethical Hacking Practical Commands + Expected Outputs
+
+# 1. Network Scanning using ARP and Nmap
+
+## Find IP Address
+ifconfig
+
+Expected Output:
+enp0s3
+inet 192.168.56.104
+netmask 255.255.255.0
+
+## Ping Target Machine
+ping 192.168.56.101
+
+Expected Output:
+64 bytes from 192.168.56.101
+
+## ARP Table
+arp -a
+
+Expected Output:
+192.168.56.101 at 08:00:27:aa:bb:cc
+
+## Network Discovery
+sudo netdiscover -r 192.168.56.0/24
+
+Expected Output:
+192.168.56.101
+
+## Basic Nmap Scan
+nmap 192.168.56.101
+
+Expected Output:
+21/tcp open ftp
+22/tcp open ssh
+80/tcp open http
+3306/tcp open mysql
+
+## Detailed Scan
+nmap -sV -A 192.168.56.101
+
+Expected Output:
+Apache httpd
+vsftpd
+OpenSSH
+
+## OS Detection
+sudo nmap -O 192.168.56.101
+
+Expected Output:
+Linux 2.6.X
+
+# 2. SQL Injection using OWASP Juice Shop
+
+## Payload 1
+' OR 1=1 --
+
+Expected Output:
+Login successful without valid credentials
+
+## Payload 2
+admin' --
+
+Expected Output:
+Logged in as admin
+
+## Payload 3
+' UNION SELECT NULL --
+
+Expected Output:
+Database query manipulation
+
+# 3. ADS (Alternate Data Streams)
+
+## Create File
+echo hello > file.txt
+
+Expected Output:
+file.txt created
+
+## Create Hidden ADS
+notepad file.txt:hidden.txt
+
+Expected Output:
+Hidden stream created
+
+## Open ADS
+notepad file.txt:hidden.txt
+
+Expected Output:
+Displays hidden data
+
+## Display Normal File
+type file.txt
+
+Expected Output:
+hello
+
+## Detect ADS
+dir /r
+
+Expected Output:
+file.txt:hidden.txt:$DATA
+
+# 4. John the Ripper
+
+## Generate Hash
+openssl passwd -1 password123
+
+Expected Output:
+$1$abc$hashedvalue
+
+## Save Hash
+nano hash.txt
+
+Expected Output:
+Hash saved
+
+## Crack Password
+john hash.txt
+
+Expected Output:
+password123
+
+## Show Cracked Password
+john --show hash.txt
+
+Expected Output:
+?:password123
+
+## Dictionary Attack
+john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
+
+Expected Output:
+Password found from wordlist
+
+# 5. Wireshark Packet Analysis (Kali Linux)
+
+## Start Wireshark
+wireshark
+
+Expected Output:
+Wireshark GUI opens
+
+## ICMP Filter
+icmp
+
+Expected Output:
+Echo request and reply packets
+
+## DNS Filter
+dns
+
+Expected Output:
+Standard query A google.com
+
+## TCP Filter
+tcp
+
+Expected Output:
+TCP packets displayed
+
+## HTTP Filter
+http
+
+Expected Output:
+GET / HTTP/1.1
+
+## Filter Specific IP
+ip.addr==192.168.56.101
+
+Expected Output:
+Packets related to target IP only
+
+# IMPORTANT VIVA POINTS
+
+ARP:
+Maps IP Address → MAC Address
+
+Nmap:
+Used for Port scanning, Service detection, OS detection
+
+SQL Injection:
+Injects malicious SQL queries into input fields
+
+ADS:
+NTFS feature used to hide data streams
+
+John the Ripper:
+Password cracking tool using hashes
+
+Wireshark:
+Packet analyzer used for monitoring network traffic
+
+IMPORTANT EXAM LINE:
+“All experiments were performed in an authorized isolated virtual environment strictly for educational purposes.”
